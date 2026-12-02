@@ -21,11 +21,11 @@ const CALENDAR_CONFIG = {
 
   // Opcional: tu número de WhatsApp con código de país SIN "+" ni espacios (ej: "5491112345678").
   // Si lo dejas vacío "", igual funcionará el botón para elegir tu chat al canjear un cupón.
-  whatsappNumber: "",
+  whatsappNumber: "56953455149",
 
   // Opcional: clave secreta al abrir el sobre (ej: "1402" por su aniversario).
   // Déjalo vacío "" para que ella entre directo al tocar el sobre.
-  pin: "",
+  pin: "0603",
   pinHint: "Nuestra fecha especial (4 números)"
 };
 
