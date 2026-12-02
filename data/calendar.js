@@ -207,7 +207,7 @@ const CALENDAR_DAYS = [
     artist: "Julianno Sosa",
     lyric: "«Cuando un bandido se enamora no importa lo material no me importa donde esté mucho menos la hora…»",
     note: "Suena súper cursi, lo sé… Pero el Juli lo dijo todo en este temazo.",
-    url: "https://open.spotify.com/search/All%20I%20Want%20for%20Christmas%20Is%20You"
+    url: "https://open.spotify.com/intl-es/track/4EsdxlB7VDmip5HXrfQqqS?si=39c3068987e94d8f"
   },
   {
     day: 14,
