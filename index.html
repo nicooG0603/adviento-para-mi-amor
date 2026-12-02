@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Para mi Amor ✨🎄 — Calendario de Adviento</title>
+
+  <!-- PWA & iOS Safari Modo App (iPhone 11) -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#FAF3E8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Para mi Amor" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+
+  <!-- Tipografías editoriales + letra manuscrita romántica (Google Fonts gratis) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Textura sutil de papel algodón artesanal -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Canvas de nieve suave y ráfagas de corazones/chispas -->
+    <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Banner discreto para Modo Vista Previa (?preview=1) -->
+    <div id="previewBanner" class="preview-banner hidden" role="status">
+      <div class="preview-banner__info">
+        <span class="preview-dot"></span>
+        <span>Vista Previa (24 días abiertos)</span>
+      </div>
+      <div class="preview-banner__actions">
+        <button id="resetProgressBtn" type="button" class="preview-chip">Reiniciar</button>
+        <button id="exitPreviewBtn" type="button" class="preview-chip preview-chip--solid">Modo real</button>
+      </div>
+    </div>
+
+    <!-- Botón flotante de Cajita de Música Navideña -->
+    <button
+      id="musicToggleBtn"
+      type="button"
+      class="music-fab"
+      aria-label="Activar cajita de música navideña"
+      aria-pressed="false"
+      title="Cajita de música navideña"
+    >
+      <svg class="music-fab__icon music-fab__icon--off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 18V6L20 4V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="17.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      <span class="music-fab__waves" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+
+    <!-- ==========================================
+         PANTALLA 1: PORTADA CON SOBRE NAVIDEÑO
+         ========================================== -->
+    <section id="splashScreen" class="screen screen--splash is-active" aria-label="Bienvenida">
+      <div class="bg-doodles" aria-hidden="true">
+        <!-- Piña navideña con ramas arriba izquierda -->
+        <svg class="doodle doodle--tl doodle--float-slow" viewBox="0 0 90 90" fill="none">
+          <path d="M16 20C27 24 36 31 42 40M11 32C21 31 30 35 38 42M27 12C34 20 39 29 41 38M16 42C24 40 31 42 38 47" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          <ellipse cx="52" cy="52" rx="14" ry="19" transform="rotate(-38 52 52)" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M40 44C46 42 52 43 57 48M43 53C49 51 56 52 62 56M48 61C54 59 60 60 64 64M46 39C49 46 53 53 60 59M54 38C56 44 60 50 65 55" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Manopla tejida arriba derecha -->
+        <svg class="doodle doodle--tr doodle--float-alt" viewBox="0 0 90 90" fill="none">
+          <path d="M35 23C36 14 54 15 57 25L62 47C64 55 57 62 49 63L36 65C29 66 24 60 25 52L26 43C20 43 18 36 22 33C26 30 30 33 31 37L35 23Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <rect x="31" y="63" width="26" height="9" rx="3.5" transform="rotate(-8 31 63)" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M37 64L38 71M43 63L44 70M49 62L50 69" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M43 35V49M37 42H49M39 38L47 46M47 38L39 46" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+          <path d="M32 54L36 51L40 54L44 51L48 54L52 51L56 54" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Estrella fugaz izquierda -->
+        <svg class="doodle doodle--ml doodle--float-slow" viewBox="0 0 90 64" fill="none">
+          <path d="M24 14L27.5 23L37 24L30 30L32 39L24 34L16 39L18 30L11 24L20.5 23L24 14Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+          <path d="M38 29C51 29 63 34 77 41M36 36C48 37 59 41 71 48M42 23C52 24 62 27 72 32" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="3.5 3.5"/>
+        </svg>
+
+        <!-- Copo de nieve derecha -->
+        <svg class="doodle doodle--mr doodle--float-alt" viewBox="0 0 84 84" fill="none">
+          <path d="M42 10V74M14 26L70 58M70 26L14 58" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M36 17L42 23L48 17M36 67L42 61L48 67M21 31L27 29L25 22M63 53L57 55L59 62M59 22L57 29L63 31M25 62L27 55L21 53" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="42" cy="42" r="5" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
+
+        <!-- Vela navideña con acebo abajo izquierda -->
+        <svg class="doodle doodle--bl doodle--float-slow" viewBox="0 0 86 96" fill="none">
+          <path d="M43 13C48 20 48 27 43 31C38 27 38 20 43 13Z" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M43 18C45 21 45 25 43 27C41 25 41 21 43 18Z" stroke="currentColor" stroke-width="1"/>
+          <path d="M32 18L27 15M54 18L59 15M43 7V10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="43" y1="31" x2="43" y2="36" stroke="currentColor" stroke-width="1.3"/>
+          <rect x="33" y="36" width="20" height="38" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M33 44C37 48 40 42 43 46C46 50 49 43 53 45" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M20 75C27 69 35 71 40 77C32 82 25 80 20 75ZM66 75C59 69 51 71 46 77C54 82 61 80 66 75Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          <circle cx="43" cy="76" r="2.2" fill="currentColor" opacity="0.6"/>
+        </svg>
+
+        <!-- Bota navideña abajo derecha -->
+        <svg class="doodle doodle--br doodle--float-alt" viewBox="0 0 86 96" fill="none">
+          <rect x="28" y="16" width="27" height="11" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M31 27V54C31 59 24 62 20 67C17 72 20 79 28 79H49C55 79 58 75 57 68L52 27" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M31 35H52M31 45H53" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <path d="M41 53V61M37 57H45" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="splash-content">
+        <header class="hero-header">
+          <p id="splashFrom" class="eyebrow">De parte de Tu persona favorita</p>
+          <h1 id="splashTitle" class="hero-title">Para mi Amor <span aria-hidden="true">✨🎄</span></h1>
+
+          <div class="divider-wrap" aria-hidden="true">
+            <svg class="wavy-divider" viewBox="0 0 220 24" fill="none">
+              <path
+                d="M6 12C20 4 34 20 48 12C62 4 76 20 90 12C98 7 104 9 110 12C116 15 122 17 130 12C144 4 158 20 172 12C186 4 200 20 214 12"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M110 3.5L112.4 9.6L118.5 12L112.4 14.4L110 20.5L107.6 14.4L101.5 12L107.6 9.6L110 3.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+
+          <p id="splashTo" class="subtitle">Para Mi amor</p>
+          <p id="splashLoveNote" class="splash-whisper">24 días recordándote por qué eres mi persona favorita en el mundo</p>
+        </header>
+
+        <!-- Sobre navideño ilustrado de lujo -->
+        <div class="envelope-stage">
+          <button
+            id="envelopeBtn"
+            type="button"
+            class="envelope-btn"
+            aria-label="Abrir sobre navideño"
+          >
+            <div id="envelopeCard" class="envelope-card">
+              <!-- Tarjeta interior romántica que asoma al abrir -->
+              <div class="envelope-letter-peek">
+                <span class="envelope-letter-peek__heart">♥</span>
+                <span class="envelope-letter-peek__text">Hecho con todo mi amor</span>
+              </div>
+
+              <!-- Cuerpo del sobre SVG -->
+              <svg class="envelope-svg" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="envBodyGrad" x1="160" y1="0" x2="160" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFDF8" />
+                    <stop offset="100%" stop-color="#F2DFC5" />
+                  </linearGradient>
+                  <linearGradient id="envBottomGrad" x1="160" y1="92" x2="160" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FCF3E5" />
+                    <stop offset="100%" stop-color="#EAD2B3" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Base crema del sobre -->
+                <rect x="6" y="8" width="308" height="204" rx="18" fill="url(#envBodyGrad)" stroke="#E2C8AA" stroke-width="2" />
+
+                <!-- Pliegues laterales suaves -->
+                <path d="M10 18L160 120L10 202V18Z" fill="#F8EBDA" opacity="0.72" />
+                <path d="M310 18L160 120L310 202V18Z" fill="#F5E5CF" opacity="0.72" />
+                <!-- Pliegue inferior -->
+                <path d="M12 206L160 105L308 206H12Z" fill="url(#envBottomGrad)" stroke="#DCBE9C" stroke-width="1.5" />
+
+                <!-- Destellos dorados y copitos en el cuerpo -->
+                <g fill="#D79938">
+                  <path d="M62 114L64.2 119.8L70 122L64.2 124.2L62 130L59.8 124.2L54 122L59.8 119.8L62 114Z" />
+                  <path d="M258 114L260.2 119.8L266 122L260.2 124.2L258 130L255.8 124.2L250 122L255.8 119.8L258 114Z" />
+                  <path d="M98 166L99.5 170L103.5 171.5L99.5 173L98 177L96.5 173L92.5 171.5L96.5 170L98 166Z" />
+                  <path d="M222 166L223.5 170L227.5 171.5L223.5 173L222 177L220.5 173L216.5 171.5L220.5 170L222 166Z" />
+                  <circle cx="82" cy="144" r="2.2" />
+                  <circle cx="238" cy="144" r="2.2" />
+                  <circle cx="122" cy="186" r="2" />
+                  <circle cx="198" cy="186" r="2" />
+                </g>
+
+                <!-- Ramitas de pino y acebo (esquina inferior izquierda) -->
+                <g>
+                  <path d="M16 146C22 132 32 126 42 128C35 138 28 145 16 146Z" fill="#3B6E52" />
+                  <path d="M20 186C14 172 21 157 34 150C38 164 34 178 20 186Z" fill="#2A543C" />
+                  <path d="M25 192C33 178 48 174 62 179C54 191 41 196 25 192Z" fill="#3C7454" />
+                  <path d="M12 162C19 150 31 147 41 153C32 162 22 166 12 162Z" fill="#467E5D" />
+                  <path d="M46 196C56 188 68 188 78 194C68 201 56 202 46 196Z" fill="#2F5E43" />
+                  <circle cx="34" cy="179" r="5.2" fill="#B8242C" />
+                  <circle cx="43.5" cy="176" r="4.8" fill="#D5313B" />
+                  <circle cx="38.5" cy="187.5" r="4.6" fill="#9E1C24" />
+                  <circle cx="32.5" cy="177.2" r="1.4" fill="#FFAEB3" />
+                  <circle cx="42" cy="174.5" r="1.3" fill="#FFAEB3" />
+                </g>
+
+                <!-- Ramitas de pino y acebo (esquina inferior derecha) -->
+                <g>
+                  <path d="M304 146C298 132 288 126 278 128C285 138 292 145 304 146Z" fill="#3B6E52" />
+                  <path d="M300 186C306 172 299 157 286 150C282 164 286 178 300 186Z" fill="#2A543C" />
+                  <path d="M295 192C287 178 272 174 258 179C266 191 279 196 295 192Z" fill="#3C7454" />
+                  <path d="M308 162C301 150 289 147 279 153C288 162 298 166 308 162Z" fill="#467E5D" />
+                  <path d="M274 196C264 188 252 188 242 194C252 201 264 202 274 196Z" fill="#2F5E43" />
+                  <circle cx="286" cy="179" r="5.2" fill="#B8242C" />
+                  <circle cx="276.5" cy="176" r="4.8" fill="#D5313B" />
+                  <circle cx="281.5" cy="187.5" r="4.6" fill="#9E1C24" />
+                  <circle cx="284.5" cy="177.2" r="1.4" fill="#FFAEB3" />
+                  <circle cx="275" cy="174.5" r="1.3" fill="#FFAEB3" />
+                </g>
+              </svg>
+
+              <!-- Solapa superior carmesí con detalles navideños -->
+              <div class="envelope-flap">
+                <svg viewBox="0 0 320 134" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="flapGrad" x1="160" y1="0" x2="160" y2="134" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#A8242D" />
+                      <stop offset="100%" stop-color="#76141C" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M8 18C8 9 14 4 24 4H296C306 4 312 9 312 18L174 123C166 129 154 129 146 123L8 18Z"
+                    fill="url(#flapGrad)"
+                  />
+                  <!-- Guirnalda de pino en la solapa -->
+                  <path d="M18 14C46 27 72 50 92 71" stroke="#285139" stroke-width="5.5" stroke-linecap="round" />
+                  <path d="M36 16C52 24 68 38 82 52" stroke="#396E4F" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M302 14C274 27 248 50 228 71" stroke="#285139" stroke-width="5.5" stroke-linecap="round" />
+                  <path d="M284 16C268 24 252 38 238 52" stroke="#396E4F" stroke-width="3.2" stroke-linecap="round" />
+                  <!-- Bayas rojas en la solapa -->
+                  <circle cx="50" cy="34" r="4.2" fill="#E33B45" />
+                  <circle cx="60" cy="39" r="3.6" fill="#FF5862" />
+                  <circle cx="270" cy="34" r="4.2" fill="#E33B45" />
+                  <circle cx="260" cy="39" r="3.6" fill="#FF5862" />
+
+                  <!-- Copos de nieve blancos -->
+                  <g stroke="#FFF7EE" stroke-width="1.5" stroke-linecap="round" opacity="0.92">
+                    <path d="M114 23V37M107 30H121M109 25L119 35M119 25L109 35" />
+                    <path d="M206 23V37M199 30H213M201 25L211 35M211 25L201 35" />
+                  </g>
+                  <!-- Estrellitas doradas -->
+                  <path d="M160 16L162.8 23.2L170 26L162.8 28.8L160 36L157.2 28.8L150 26L157.2 23.2L160 16Z" fill="#F4C765" />
+                  <circle cx="136" cy="48" r="2.2" fill="#F4C765" />
+                  <circle cx="184" cy="48" r="2.2" fill="#F4C765" />
+                </svg>
+
+                <!-- Sello de lacre dorado con moño y brillo -->
+                <div class="wax-seal" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none">
+                    <defs>
+                      <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#FCE08B" />
+                        <stop offset="55%" stop-color="#DC9D34" />
+                        <stop offset="100%" stop-color="#9E6512" />
+                      </radialGradient>
+                    </defs>
+                    <path
+                      d="M32 4C37 4 40 7 45 7C50 7 54 11 54 16C54 20 58 23 58 28C58 33 55 37 56 42C57 47 52 52 47 53C42 54 39 58 34 58C29 58 25 55 20 56C15 57 10 52 10 47C10 42 6 39 6 34C6 29 9 25 8 20C7 15 12 10 17 9C22 8 27 4 32 4Z"
+                      fill="url(#waxGrad)"
+                    />
+                    <circle cx="32" cy="31" r="19" stroke="#B67B1D" stroke-width="1.6" fill="#E5AF49" />
+                    <!-- Moñito en relieve -->
+                    <path
+                      d="M32 30C27 24 20 24 20 29C20 33 27 33 32 30ZM32 30C37 24 44 24 44 29C44 33 37 33 32 30Z"
+                      stroke="#8D580B"
+                      stroke-width="2"
+                      fill="#FCE08B"
+                      stroke-linejoin="round"
+                    />
+                    <path d="M30 32L25 41M34 32L39 41" stroke="#8D580B" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="32" cy="30" r="2.8" fill="#8D580B" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="splash-actions">
+          <button id="openGiftBtn" type="button" class="pill-btn pill-btn--shimmer">
+            <svg class="pill-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="8" width="18" height="4" rx="1" stroke="currentColor" stroke-width="1.8" />
+              <path d="M5 12H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V12Z" stroke="currentColor" stroke-width="1.8" />
+              <line x1="12" y1="8" x2="12" y2="21" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 8C10 8 7.5 6.8 7.5 5C7.5 3.6 8.8 3 10 3C11.4 3 12 5 12 8ZM12 8C14 8 16.5 6.8 16.5 5C16.5 3.6 15.2 3 14 3C12.6 3 12 5 12 8Z" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span>Toca para abrir tu regalo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 2: CALENDARIO DE ADVIENTO
+         ========================================== -->
+    <section id="calendarScreen" class="screen screen--calendar" aria-label="Calendario de Adviento">
+      <div class="bg-doodles bg-doodles--calendar" aria-hidden="true">
+        <!-- Corona navideña arriba izquierda -->
+        <svg class="doodle doodle--tl" viewBox="0 0 84 84" fill="none">
+          <circle cx="42" cy="42" r="22" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 2.5" />
+          <circle cx="42" cy="42" r="14.5" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="30" cy="24" r="2.5" fill="currentColor" opacity="0.6" />
+          <circle cx="57" cy="31" r="2.5" fill="currentColor" opacity="0.6" />
+          <circle cx="44" cy="61" r="2.5" fill="currentColor" opacity="0.6" />
+          <path d="M37 20L42 25L47 20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+
+        <!-- Copo de nieve arriba derecha -->
+        <svg class="doodle doodle--tr" viewBox="0 0 84 84" fill="none">
+          <path d="M42 12V72M16 27L68 57M68 27L16 57" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M36 19L42 25L48 19M36 65L42 59L48 65" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Estrella fugaz izquierda -->
+        <svg class="doodle doodle--ml" viewBox="0 0 84 60" fill="none">
+          <path d="M22 14L25 22L33 23L27 28L29 36L22 31L15 36L17 28L11 23L19 22L22 14Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M35 28C46 28 56 32 68 38" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"/>
+        </svg>
+
+        <!-- Bota abajo derecha -->
+        <svg class="doodle doodle--br" viewBox="0 0 84 92" fill="none">
+          <rect x="27" y="16" width="25" height="10" rx="3" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M30 26V52C30 56 24 59 21 63C18 67 20 74 27 74H46C51 74 54 70 53 64L49 26" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="calendar-content">
+        <header class="calendar-header">
+          <h2 id="calTitle" class="hero-title hero-title--compact">Para mi Amor <span aria-hidden="true">✨🎄</span></h2>
+
+          <div class="divider-wrap" aria-hidden="true">
+            <svg class="wavy-divider" viewBox="0 0 220 24" fill="none">
+              <path
+                d="M6 12C20 4 34 20 48 12C62 4 76 20 90 12C98 7 104 9 110 12C116 15 122 17 130 12C144 4 158 20 172 12C186 4 200 20 214 12"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M110 3.5L112.4 9.6L118.5 12L112.4 14.4L110 20.5L107.6 14.4L101.5 12L107.6 9.6L110 3.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+
+          <p id="calSubtitle" class="subtitle subtitle--sm">Un regalo de Tu persona favorita para Mi amor</p>
+
+          <!-- Cuenta regresiva hasta Navidad -->
+          <div class="countdown-box" aria-live="polite">
+            <div id="countdownValues" class="countdown-values"></div>
+            <p id="countdownLabel" class="countdown-caption">para Navidad</p>
+
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Atajos cursis: Frasco de Amor + Mis Vales -->
+          <div class="romantic-shortcuts">
+            <button id="loveJarBtn" type="button" class="shortcut-pill">
+              <span aria-hidden="true">💌</span>
+              <span>Frasco de Amor</span>
+            </button>
+            <button id="couponsWalletBtn" type="button" class="shortcut-pill">
+              <span aria-hidden="true">🎟️</span>
+              <span>Mis Vales</span>
+              <span id="couponsBadge" class="shortcut-pill__badge hidden">0</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="calendar-main">
+          <div class="month-bar">
+            <h3 id="monthHeading" class="month-heading">Diciembre De 2026</h3>
+            <span id="openedCounter" class="opened-counter">0 / 24 abiertos</span>
+          </div>
+
+          <div id="calendarGrid" class="calendar-grid" role="list">
+            <!-- Generado dinámicamente en app.js -->
+          </div>
+        </main>
+
+        <footer class="calendar-footer">
+          <p id="footerLoveLine" class="footer-love-line">Hecho con todo mi corazón solo para ti ♥</p>
+          <div class="footer-links">
+            <button id="backToEnvelopeBtn" type="button" class="text-link-btn">Volver al sobre</button>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <button id="installHelpBtn" type="button" class="text-link-btn">Guardar como app</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         BANNER DE INSTALACIÓN PWA EN IPHONE
+         ========================================== -->
+    <aside id="iosInstallBanner" class="ios-banner hidden" aria-label="Cómo instalar en iPhone">
+      <div class="ios-banner__text">
+        <strong>Ten este regalito como app en tu iPhone</strong>
+        <span>Toca <strong>Compartir ↑</strong> en Safari y luego <strong>“Agregar a inicio”</strong>.</span>
+      </div>
+      <button id="dismissIosBannerBtn" type="button" class="ios-banner__close" aria-label="Cerrar aviso">✕</button>
+    </aside>
+
+    <!-- ==========================================
+         MODAL: SORPRESA DEL DÍA
+         ========================================== -->
+    <div id="dayModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalDayTitle">
+      <div class="modal-sheet" id="dayModalSheet">
+        <button id="closeModalBtn" type="button" class="modal-close" aria-label="Cerrar sorpresa">✕</button>
+
+        <div class="modal-badge-row">
+          <span id="modalDayBadge" class="modal-badge">Día 1 de Diciembre</span>
+        </div>
+
+        <h3 id="modalDayTitle" class="modal-title">Título de la sorpresa</h3>
+
+        <div id="modalBody" class="modal-body"></div>
+
+        <!-- Pie tierno dentro del modal -->
+        <div class="modal-love-footer">
+          <button id="sendKissBtn" type="button" class="kiss-btn">
+            <span aria-hidden="true">💕</span>
+            <span>Me encantó (mandar besitos)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: DÍA BLOQUEADO (CON CUENTA REGRESIVA)
+         ========================================== -->
+    <div id="lockedModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lockedTitle">
+      <div class="modal-sheet modal-sheet--compact">
+        <button id="closeLockedBtn" type="button" class="modal-close" aria-label="Cerrar aviso">✕</button>
+        <div class="locked-icon-wrap" aria-hidden="true">🔒✨</div>
+        <h3 id="lockedTitle" class="modal-title">¡Aún no, amorcito!</h3>
+        <p id="lockedDesc" class="locked-desc">Esta sorpresa se abrirá muy pronto.</p>
+        <p id="lockedSweetMsg" class="locked-sweet-msg"></p>
+        <button id="okLockedBtn" type="button" class="pill-btn pill-btn--sm">Esperaré con amor ♥</button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: FRASCO DE AMOR (NOTITAS CURSIS)
+         ========================================== -->
+    <div id="loveJarModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loveJarTitle">
+      <div class="modal-sheet modal-sheet--compact">
+        <button id="closeLoveJarBtn" type="button" class="modal-close" aria-label="Cerrar frasco">✕</button>
+        <span class="modal-badge">Cuando me extrañes</span>
+        <h3 id="loveJarTitle" class="modal-title">Tu Frasco de Amor 💌</h3>
+        <div class="jar-note-card" id="jarNoteCard">
+          <p id="jarNoteText" class="jar-note-text"></p>
+          <span id="jarNoteIndex" class="jar-note-index"></span>
+        </div>
+        <button id="drawJarNoteBtn" type="button" class="pill-btn pill-btn--sm">Sacar otra notita ♥</button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: BILLETERA DE MIS VALES (CUPONES)
+         ========================================== -->
+    <div id="walletModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="walletTitle">
+      <div class="modal-sheet">
+        <button id="closeWalletBtn" type="button" class="modal-close" aria-label="Cerrar mis vales">✕</button>
+        <div class="modal-badge-row">
+          <span class="modal-badge">Válidos por siempre</span>
+        </div>
+        <h3 id="walletTitle" class="modal-title">Tus Vales de Amor 🎟️</h3>
+        <div id="walletList" class="wallet-list"></div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: PIN OPCIONAL (SI SE ACTIVA EN DATA)
+         ========================================== -->
+    <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+      <div class="modal-sheet modal-sheet--compact">
+        <button id="closePinBtn" type="button" class="modal-close" aria-label="Cerrar">✕</button>
+        <span class="modal-badge">Solo para nosotros dos</span>
+        <h3 id="pinTitle" class="modal-title">Nuestra fecha secreta</h3>
+        <p id="pinHint" class="locked-desc">Ingresa nuestra clave especial para abrir tu regalo.</p>
+
+        <form id="pinForm" class="pin-form">
+          <input
+            id="pinInput"
+            type="password"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="8"
+            placeholder="••••"
+            class="pin-input"
+            aria-label="Clave secreta"
+          />
+          <p id="pinError" class="pin-error hidden">Esa no es, mi vida… intenta de nuevo ♥</p>
+          <button type="submit" class="pill-btn pill-btn--sm">Abrir calendario ♥</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: CÓMO GUARDAR COMO APP EN IPHONE 11
+         ========================================== -->
+    <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="modal-sheet modal-sheet--compact">
+        <button id="closeInstallModalBtn" type="button" class="modal-close" aria-label="Cerrar">✕</button>
+        <span class="modal-badge">iPhone 11 · Safari</span>
+        <h3 id="installModalTitle" class="modal-title">Tenerlo como App 📱</h3>
+        <ol class="install-steps">
+          <li>Abre este enlace directamente en <strong>Safari</strong> (si lo abriste desde WhatsApp, toca el ícono de brújula abajo a la derecha).</li>
+          <li>Toca el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba ↑) en la barra inferior.</li>
+          <li>Desliza hacia abajo y elige <strong>“Agregar a inicio”</strong>.</li>
+          <li>Toca <strong>“Agregar”</strong> arriba a la derecha. ¡Y ya tienes tu app navideña!</li>
+        </ol>
+        <button id="doneInstallModalBtn" type="button" class="pill-btn pill-btn--sm">¡Entendido! ♥</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data/calendar.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

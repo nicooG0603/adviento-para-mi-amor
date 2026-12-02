@@ -1,0 +1,2 @@
+Coloca aquí tus fotos personales (por ejemplo: dia6.jpg, dia15.jpg, dia23.jpg)
+y referéncialas en data/calendar.js con "./assets/photos/dia6.jpg".

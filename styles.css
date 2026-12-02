@@ -1,0 +1,1722 @@
+:root {
+  --bg-cream: #faf3e8;
+  --bg-cream-deep: #f2e4cf;
+  --card-red: #b75c61;
+  --card-red-dark: #974348;
+  --card-green: #647768;
+  --card-green-dark: #4f6153;
+  --card-ivory: #fffdf9;
+  --burgundy: #78252c;
+  --wine-deep: #54191f;
+  --ink: #2c211d;
+  --ink-muted: #6f5d54;
+  --doodle: #8a7969;
+  --gold: #d9a03d;
+  --gold-soft: #f5dfae;
+  --track-tan: #e5d2b5;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-hand: "Caveat", "Playfair Display", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #f3e6d5 0%, #e6d4be 100%);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: contain;
+}
+
+button,
+input {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL (OPTIMIZADO IPHONE 11: 414x896)
+   ========================================== */
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.72), transparent 58%),
+    radial-gradient(circle at 50% 100%, rgba(235, 213, 184, 0.35), transparent 55%);
+  overflow-x: hidden;
+  box-shadow: 0 22px 60px rgba(65, 36, 24, 0.16);
+}
+
+/* Textura sutil de papel artesanal */
+.paper-grain {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.25;
+  background-image: radial-gradient(rgba(120, 80, 50, 0.12) 0.6px, transparent 0.6px);
+  background-size: 16px 16px;
+}
+
+/* Canvas de nieve suave y corazones */
+.fx-canvas {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 35;
+}
+
+/* Banner Modo Vista Previa */
+.preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(8px + var(--safe-top)) 14px 8px;
+  background: rgba(78, 24, 29, 0.96);
+  color: #fff8f0;
+  font-size: 12px;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+}
+
+.preview-banner__info {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.preview-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f6c967;
+  box-shadow: 0 0 8px #f6c967;
+}
+
+.preview-banner__actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.preview-chip {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preview-chip--solid {
+  background: #fff8f0;
+  color: var(--wine-deep);
+  border-color: #fff8f0;
+}
+
+/* Botón flotante de Cajita de Música */
+.music-fab {
+  position: fixed;
+  top: calc(14px + var(--safe-top));
+  right: max(14px, calc(50% - 215px + 14px));
+  z-index: 38;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(183, 92, 97, 0.25);
+  background: rgba(255, 253, 249, 0.88);
+  color: var(--burgundy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(78, 24, 29, 0.1);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.app-shell.has-preview .music-fab {
+  top: calc(52px + var(--safe-top));
+}
+
+.music-fab:active {
+  transform: scale(0.92);
+}
+
+.music-fab__icon {
+  width: 19px;
+  height: 19px;
+}
+
+.music-fab__waves {
+  display: none;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 15px;
+}
+
+.music-fab__waves i {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.music-fab__waves i:nth-child(1) {
+  height: 8px;
+  animation-delay: 0s;
+}
+
+.music-fab__waves i:nth-child(2) {
+  height: 14px;
+  animation-delay: 0.2s;
+}
+
+.music-fab__waves i:nth-child(3) {
+  height: 10px;
+  animation-delay: 0.4s;
+}
+
+.music-fab.is-playing {
+  background: var(--card-red);
+  color: #fffdf9;
+  border-color: var(--card-red);
+}
+
+.music-fab.is-playing .music-fab__icon {
+  display: none;
+}
+
+.music-fab.is-playing .music-fab__waves {
+  display: inline-flex;
+}
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+/* ==========================================
+   PANTALLAS
+   ========================================== */
+.screen {
+  position: relative;
+  display: none;
+  min-height: 100dvh;
+  padding: calc(24px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));
+}
+
+.screen.is-active {
+  display: flex;
+  flex-direction: column;
+  animation: fadeSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Doodles de fondo */
+.bg-doodles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.doodle {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  color: var(--doodle);
+  opacity: 0.34;
+}
+
+.doodle--float-slow {
+  animation: gentleFloat 7s ease-in-out infinite;
+}
+
+.doodle--float-alt {
+  animation: gentleFloat 8.5s ease-in-out infinite reverse;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+.doodle--tl {
+  top: calc(16px + var(--safe-top));
+  left: 10px;
+}
+
+.doodle--tr {
+  top: calc(46px + var(--safe-top));
+  right: 6px;
+  width: 82px;
+  height: 82px;
+}
+
+.doodle--ml {
+  top: 34%;
+  left: -4px;
+  width: 72px;
+}
+
+.doodle--mr {
+  top: 39%;
+  right: 4px;
+  width: 68px;
+}
+
+.doodle--bl {
+  bottom: calc(34px + var(--safe-bottom));
+  left: 12px;
+  width: 74px;
+}
+
+.doodle--br {
+  bottom: calc(38px + var(--safe-bottom));
+  right: 10px;
+  width: 74px;
+}
+
+.bg-doodles--calendar .doodle--tl {
+  top: calc(8px + var(--safe-top));
+  left: 6px;
+  width: 62px;
+  opacity: 0.26;
+}
+
+.bg-doodles--calendar .doodle--tr {
+  top: calc(64px + var(--safe-top));
+  right: 8px;
+  width: 54px;
+  opacity: 0.24;
+}
+
+.bg-doodles--calendar .doodle--ml {
+  top: 22%;
+  left: 2px;
+  width: 54px;
+  opacity: 0.26;
+}
+
+.bg-doodles--calendar .doodle--br {
+  bottom: calc(6px + var(--safe-bottom));
+  right: -6px;
+  width: 60px;
+  opacity: 0.22;
+}
+
+/* ==========================================
+   TIPOGRAFÍA Y CABECERA
+   ========================================== */
+.splash-content,
+.calendar-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.splash-content {
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding-top: 26px;
+  padding-bottom: 18px;
+}
+
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.hero-title--compact {
+  font-size: 27px;
+}
+
+.divider-wrap {
+  margin: 12px 0 8px;
+  color: #a83c42;
+}
+
+.wavy-divider {
+  width: 162px;
+  height: 20px;
+  display: block;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.subtitle--sm {
+  font-size: 14px;
+}
+
+.splash-whisper {
+  margin: 10px 0 0;
+  max-width: 270px;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--burgundy);
+  opacity: 0.88;
+}
+
+/* ==========================================
+   SOBRE NAVIDEÑO INTERACTIVO
+   ========================================== */
+.envelope-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 14px 0;
+  perspective: 1000px;
+}
+
+.envelope-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 288px;
+  max-width: 82vw;
+  transition: transform 0.25s ease;
+}
+
+.envelope-btn:active {
+  transform: scale(0.97);
+}
+
+.envelope-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 320 / 220;
+  filter: drop-shadow(0 18px 28px rgba(72, 34, 24, 0.17));
+  animation: envelopeBreath 4.2s ease-in-out infinite;
+}
+
+.envelope-card.is-opening {
+  animation: none;
+}
+
+@keyframes envelopeBreath {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.envelope-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.envelope-letter-peek {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 15%;
+  height: 65%;
+  background: linear-gradient(180deg, #fffdf9 0%, #fcf4e6 100%);
+  border: 1px solid #e5cca8;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 14px;
+  gap: 2px;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(14px);
+  box-shadow: 0 6px 16px rgba(78, 24, 29, 0.12);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+
+.envelope-letter-peek__heart {
+  color: var(--card-red);
+  font-size: 16px;
+}
+
+.envelope-letter-peek__text {
+  font-family: var(--font-hand);
+  font-size: 21px;
+  color: var(--wine-deep);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 4;
+  transform-origin: top center;
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  backface-visibility: hidden;
+}
+
+.envelope-flap > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  width: 60px;
+  height: 60px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 5px 10px rgba(78, 35, 10, 0.32));
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.wax-seal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.envelope-card.is-opening .wax-seal {
+  transform: translateX(-50%) scale(1.18) rotate(12deg);
+  opacity: 0;
+}
+
+.envelope-card.is-opening .envelope-flap {
+  transform: rotateX(168deg);
+  z-index: 0;
+}
+
+.envelope-card.is-opening .envelope-letter-peek {
+  opacity: 1;
+  transform: translateY(-34px);
+  z-index: 3;
+}
+
+/* Botón píldora */
+.splash-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.pill-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 13px 28px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #c36d72 0%, #ae575c 100%);
+  color: #fffaf5;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(154, 66, 72, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pill-btn--shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  animation: btnShimmer 3.8s ease-in-out infinite;
+}
+
+@keyframes btnShimmer {
+  0%, 60% { left: -120%; }
+  100% { left: 160%; }
+}
+
+.pill-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 6px 14px rgba(154, 66, 72, 0.22);
+}
+
+.pill-btn--sm {
+  min-height: 44px;
+  padding: 10px 22px;
+  font-size: 15px;
+}
+
+.pill-btn--green {
+  background: linear-gradient(180deg, #708674 0%, #586c5c 100%);
+  box-shadow: 0 10px 20px rgba(79, 97, 83, 0.24);
+}
+
+.pill-btn__icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   PANTALLA 2: CALENDARIO Y CUENTA REGRESIVA
+   ========================================== */
+.calendar-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+}
+
+.countdown-box {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-values {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cd-unit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.cd-num {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--wine-deep);
+}
+
+.cd-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.countdown-caption {
+  margin: 6px 0 11px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  background: var(--track-tan);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7f222a 0%, #c16469 100%);
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* Atajos románticos: Frasco de Amor y Mis Vales */
+.romantic-shortcuts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.shortcut-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(183, 92, 97, 0.24);
+  background: rgba(255, 253, 249, 0.85);
+  color: var(--wine-deep);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(78, 24, 29, 0.06);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.shortcut-pill:active {
+  transform: scale(0.95);
+  background: #fff5ea;
+}
+
+.shortcut-pill__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--card-red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.calendar-main {
+  margin-top: 22px;
+  flex: 1;
+}
+
+.month-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.month-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.opened-counter {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--burgundy);
+  background: rgba(183, 92, 97, 0.12);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+/* Grilla 4 columnas perfecta para iPhone 11 (414px) */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.day-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 1 / 1.19;
+  padding: 12px 6px 11px;
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  box-shadow: 0 7px 15px rgba(58, 32, 22, 0.11);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.day-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 8px;
+  border: 1.4px dashed rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+}
+
+.day-card:active {
+  transform: scale(0.94);
+}
+
+.day-card.is-shaking {
+  animation: gentleShake 0.36s ease;
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px) rotate(-1.5deg); }
+  50% { transform: translateX(4px) rotate(1.5deg); }
+  75% { transform: translateX(-2px); }
+}
+
+/* Variantes de color exactas de la captura (ciclo rojo -> verde -> crema) */
+.day-card--red {
+  background: linear-gradient(165deg, #c2676c 0%, var(--card-red) 100%);
+  color: #fffdf9;
+}
+
+.day-card--green {
+  background: linear-gradient(165deg, #718675 0%, var(--card-green) 100%);
+  color: #fffdf9;
+}
+
+.day-card--cream {
+  background: var(--card-ivory);
+  color: #5b3b34;
+  border: 1px solid rgba(186, 166, 144, 0.36);
+}
+
+.day-card--cream::before {
+  border-color: rgba(173, 152, 130, 0.44);
+}
+
+/* Tarjeta especial Día 24 con un toque dorado sutil cuando está disponible */
+.day-card--finale.is-available {
+  box-shadow: 0 8px 20px rgba(217, 160, 61, 0.32);
+}
+
+.day-card--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  min-height: 78px;
+  flex-direction: row;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 18px;
+}
+
+.day-card__arch {
+  width: 24px;
+  height: 8px;
+  opacity: 0.72;
+}
+
+.day-card__num {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.day-card__status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+  opacity: 0.9;
+}
+
+.day-card__status svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Punto brillante en la esquina superior derecha para días listos por abrir */
+.day-card__dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.32);
+  animation: pulseDot 1.8s infinite ease-in-out;
+}
+
+.day-card--cream .day-card__dot {
+  background: var(--card-red);
+  box-shadow: 0 0 0 2.5px rgba(183, 92, 97, 0.22);
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.28); opacity: 0.75; }
+}
+
+.day-card.is-opened {
+  box-shadow: 0 3px 9px rgba(58, 32, 22, 0.08);
+}
+
+/* Footer */
+.calendar-footer {
+  margin-top: 26px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(183, 92, 97, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.footer-love-line {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 21px;
+  color: var(--burgundy);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-muted);
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  padding: 6px 4px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   BANNER INSTALAR EN IPHONE
+   ========================================== */
+.ios-banner {
+  position: sticky;
+  bottom: calc(12px + var(--safe-bottom));
+  z-index: 25;
+  margin: 0 14px 12px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: rgba(78, 24, 29, 0.95);
+  color: #fffaf5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 12px 26px rgba(44, 22, 18, 0.26);
+  backdrop-filter: blur(8px);
+}
+
+.ios-banner__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.ios-banner__close {
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ==========================================
+   MODALES Y EXPERIENCIAS INTERACTIVAS CURSIS
+   ========================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(34, 18, 15, 0.58);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 12px calc(16px + var(--safe-bottom));
+  animation: fadeIn 0.2s ease;
+}
+
+@media (min-height: 680px) {
+  .modal-backdrop {
+    align-items: center;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 402px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--card-ivory);
+  border-radius: 24px;
+  padding: 26px 22px 22px;
+  box-shadow: 0 26px 54px rgba(34, 18, 15, 0.3);
+  border: 1px solid #ead8c0;
+  animation: sheetUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-sheet--compact {
+  text-align: center;
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-cream-deep);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-badge-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.modal-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(183, 92, 97, 0.13);
+  color: var(--burgundy);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.modal-title {
+  margin: 4px 0 14px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.24;
+  color: var(--wine-deep);
+}
+
+.modal-body {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+/* Pie de besitos dentro del modal */
+.modal-love-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(183, 92, 97, 0.22);
+  display: flex;
+  justify-content: center;
+}
+
+.kiss-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(183, 92, 97, 0.28);
+  background: #fff6f2;
+  color: var(--burgundy);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.kiss-btn:active {
+  transform: scale(0.94);
+  background: #fde8e6;
+}
+
+/* 1. Carta romántica */
+.letter-card {
+  position: relative;
+  background: var(--bg-cream);
+  border: 1px dashed rgba(183, 92, 97, 0.45);
+  border-radius: 16px;
+  padding: 18px 17px;
+}
+
+.letter-card--finale {
+  background: linear-gradient(180deg, #fffaf1 0%, #f8ebd8 100%);
+  border: 1.5px solid rgba(217, 160, 61, 0.55);
+  box-shadow: inset 0 0 0 4px rgba(255, 253, 249, 0.7);
+}
+
+.letter-card p {
+  margin: 0 0 12px;
+}
+
+.letter-card p:last-of-type {
+  margin-bottom: 0;
+}
+
+.letter-sign {
+  margin-top: 14px;
+  font-family: var(--font-hand);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-align: right;
+  line-height: 1.15;
+}
+
+/* 2. Raspa y Gana del Amor (Canvas táctil) */
+.scratch-intro {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.scratch-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 185px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px dashed rgba(217, 160, 61, 0.65);
+  background: linear-gradient(135deg, #fffaf2 0%, #f8e8d0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scratch-prize {
+  padding: 20px 18px;
+  text-align: center;
+}
+
+.scratch-prize__emoji {
+  font-size: 32px;
+  margin-bottom: 6px;
+}
+
+.scratch-prize__title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--wine-deep);
+}
+
+.scratch-prize__text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* Crucial para iPhone 11: raspar sin scrollear */
+  cursor: pointer;
+  transition: opacity 0.55s ease;
+}
+
+.scratch-canvas.is-revealed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* 3. Polaroid con reverso giratorio 3D */
+.polaroid-scene {
+  perspective: 1000px;
+  margin-top: 14px;
+  margin-bottom: 12px;
+}
+
+.polaroid-flipper {
+  position: relative;
+  width: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.polaroid-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  backface-visibility: hidden;
+  background: #ffffff;
+  border: 1px solid #eadcc9;
+  border-radius: 10px;
+  padding: 11px 11px 16px;
+  box-shadow: 0 10px 22px rgba(44, 22, 18, 0.1);
+}
+
+.polaroid-face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px 18px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f9efe0 100%);
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 78px;
+  height: 20px;
+  background: rgba(183, 92, 97, 0.32);
+  border-radius: 3px;
+  z-index: 2;
+}
+
+.polaroid-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.polaroid-art {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #f9ecda 0%, #efd6b7 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  color: var(--wine-deep);
+  gap: 8px;
+}
+
+.polaroid-art__icon {
+  font-size: 36px;
+}
+
+.polaroid-art__label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+}
+
+.polaroid-art__tip {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.polaroid-caption {
+  margin: 10px 4px 0;
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--wine-deep);
+  text-align: center;
+}
+
+.polaroid-back-note {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 23px;
+  line-height: 1.35;
+  color: var(--wine-deep);
+}
+
+.polaroid-flip-btn {
+  display: block;
+  margin: 10px auto 0;
+  background: none;
+  border: 1px solid rgba(183, 92, 97, 0.35);
+  color: var(--burgundy);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 4. Cupón / Vale Canjeable estilo ticket vintage */
+.coupon-card {
+  position: relative;
+  background: linear-gradient(135deg, #fffaf2 0%, #f7e6ce 100%);
+  border: 2px dashed var(--card-red);
+  border-radius: 16px;
+  padding: 20px 16px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.coupon-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--card-red);
+  margin-bottom: 6px;
+}
+
+.coupon-headline {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: var(--wine-deep);
+}
+
+.coupon-desc {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.coupon-fineprint {
+  margin: 0 0 16px;
+  font-family: var(--font-hand);
+  font-size: 19px;
+  color: var(--burgundy);
+}
+
+.coupon-stamp {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 2.5px solid var(--card-green-dark);
+  border-radius: 8px;
+  color: var(--card-green-dark);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  margin-bottom: 10px;
+}
+
+.coupon-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #4e7a5b;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 5. Mazo interactivo "Razones por las que te amo" */
+.reasons-deck {
+  background: var(--bg-cream);
+  border: 1px solid #e7d3b8;
+  border-radius: 18px;
+  padding: 20px 18px;
+  text-align: center;
+}
+
+.reasons-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--card-red);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.reasons-text {
+  margin: 14px 0 18px;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--wine-deep);
+}
+
+.reasons-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.reasons-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dec8ac;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.reasons-dots span.is-active {
+  background: var(--card-red);
+  transform: scale(1.3);
+}
+
+/* 6. Canción con vinilo giratorio */
+.song-card {
+  background: var(--bg-cream);
+  border: 1px solid #e6d1b6;
+  border-radius: 18px;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.song-disc {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #faf3e8 12%, #b75c61 13%, #b75c61 30%, #2c1e1d 32%, #3f2d2a 48%, #221716 66%, #3c2b28 84%, #1d1413 100%);
+  box-shadow: 0 8px 18px rgba(44, 22, 18, 0.22);
+  animation: spinVinyl 7s linear infinite;
+}
+
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.song-title {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--wine-deep);
+}
+
+.song-artist {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.song-lyric {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 253, 249, 0.85);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14.5px;
+  color: var(--burgundy);
+}
+
+.song-note {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+}
+
+.song-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--card-green);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 16px rgba(79, 97, 83, 0.22);
+}
+
+/* 7. Acertijo / Promesa */
+.riddle-box {
+  background: var(--bg-cream);
+  border: 1px dashed rgba(100, 119, 104, 0.45);
+  border-radius: 16px;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.riddle-question {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--wine-deep);
+}
+
+.riddle-answer {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(100, 119, 104, 0.14);
+  color: var(--card-green-dark);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+/* Frasco de Amor */
+.jar-note-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #f8ecdc 100%);
+  border: 1.5px dashed rgba(183, 92, 97, 0.45);
+  border-radius: 16px;
+  padding: 22px 18px 14px;
+  margin-bottom: 18px;
+  min-height: 126px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jar-note-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--wine-deep);
+}
+
+.jar-note-index {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Billetera de Vales */
+.wallet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-empty {
+  text-align: center;
+  padding: 20px 10px;
+  color: var(--ink-muted);
+  font-size: 14.5px;
+}
+
+.wallet-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--bg-cream);
+  border: 1.5px dashed rgba(183, 92, 97, 0.4);
+  cursor: pointer;
+  text-align: left;
+}
+
+.wallet-item__title {
+  margin: 0 0 2px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--wine-deep);
+}
+
+.wallet-item__meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.wallet-pill {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(183, 92, 97, 0.14);
+  color: var(--burgundy);
+}
+
+.wallet-pill--done {
+  background: rgba(100, 119, 104, 0.18);
+  color: var(--card-green-dark);
+}
+
+/* Bloqueado & PIN */
+.locked-icon-wrap {
+  font-size: 38px;
+  margin-bottom: 6px;
+}
+
+.locked-desc {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.locked-sweet-msg {
+  margin: 0 0 18px;
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.25;
+  color: var(--burgundy);
+}
+
+.pin-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pin-input {
+  width: 176px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #d9c3a7;
+  background: var(--bg-cream);
+  text-align: center;
+  font-size: 22px; /* >= 16px para cero zoom en Safari iPhone */
+  letter-spacing: 0.25em;
+  color: var(--wine-deep);
+}
+
+.pin-input:focus {
+  outline: 2px solid var(--card-red);
+  border-color: transparent;
+}
+
+.pin-error {
+  margin: 0;
+  font-size: 13px;
+  color: #b12731;
+  font-weight: 600;
+}
+
+.install-steps {
+  text-align: left;
+  padding-left: 20px;
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.install-steps li + li {
+  margin-top: 8px;
+}
