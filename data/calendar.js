@@ -277,12 +277,12 @@ const CALENDAR_DAYS = [
   {
     day: 21,
     type: "song",
-    title: "Para escuchar full 🎧",
-    songTitle: "Almas gemelas",
-    artist: "Jairo Vera & Arte Elegante",
-    lyric: "«Llegaste tú cuando menos me lo esperaba Me robaste la calma y por eso eres la indicada…»",
-    note: "Un poco flaite, si, pero esta canción lo dice todo, te amo mi cabecita d huevo <3.",
-    url: "https://open.spotify.com/intl-es/track/4ECIiEqSce0dQQaty84gJo?si=c0cc1f6fc26344a5"
+    title: "Para escuchar juntos🎧",
+    songTitle: "Vivo",
+    artist: "Gustavo Cerati",
+    lyric: "«Por aquello que encontré en tus ojos…»",
+    note: "Canción especial. No existe otra canción que me recuerde más a ti que esta, te amo con la vida.",
+    url: "https://open.spotify.com/intl-es/track/1ShyiEm2kD0XMA7fNhMIVk?si=5c4131c7436940ac"
   },
   {
     day: 22,
