@@ -1175,12 +1175,116 @@
   }
 
   // =========================================================================
-  //  SERVICE WORKER (PWA OFFLINE)
+  //  SINCRONIZACIÓN SILENCIOSA Y SERVICE WORKER (PWA OFFLINE)
   // =========================================================================
+  let swRegistration = null;
+  let lastSyncAt = 0;
+  let syncInFlight = false;
+  let lastDataSnapshot = getDataSnapshot();
+
+  function getDataSnapshot() {
+    return JSON.stringify({
+      CALENDAR_CONFIG,
+      LOCKED_MESSAGES,
+      LOVE_JAR_NOTES,
+      CALENDAR_DAYS
+    });
+  }
+
+  async function syncLatestContent(force = false) {
+    if (syncInFlight || navigator.onLine === false) return;
+    if (!force && Date.now() - lastSyncAt < 20000) return;
+
+    syncInFlight = true;
+    lastSyncAt = Date.now();
+
+    try {
+      const res = await fetch(`./data/calendar.js?_=${Date.now()}`, {
+        cache: "no-store"
+      });
+      if (!res.ok) return;
+
+      const scriptText = await res.text();
+      const extract = new Function(
+        `${scriptText}\nreturn { CALENDAR_CONFIG, LOCKED_MESSAGES, LOVE_JAR_NOTES, CALENDAR_DAYS };`
+      );
+      const fresh = extract();
+
+      if (!fresh || !fresh.CALENDAR_CONFIG || !Array.isArray(fresh.CALENDAR_DAYS)) {
+        return;
+      }
+
+      const freshSnapshot = JSON.stringify(fresh);
+      if (freshSnapshot === lastDataSnapshot) return;
+
+      lastDataSnapshot = freshSnapshot;
+      Object.assign(CALENDAR_CONFIG, fresh.CALENDAR_CONFIG);
+      if (Array.isArray(fresh.LOCKED_MESSAGES)) {
+        LOCKED_MESSAGES.splice(0, LOCKED_MESSAGES.length, ...fresh.LOCKED_MESSAGES);
+      }
+      if (Array.isArray(fresh.LOVE_JAR_NOTES)) {
+        LOVE_JAR_NOTES.splice(0, LOVE_JAR_NOTES.length, ...fresh.LOVE_JAR_NOTES);
+        state.jarOrder = [];
+      }
+      CALENDAR_DAYS.splice(0, CALENDAR_DAYS.length, ...fresh.CALENDAR_DAYS);
+
+      hydrateConfig();
+      updateCountdown();
+      renderCalendarGrid();
+    } catch {
+      // Silencioso: si no hay red o ocurre cualquier fallo, mantiene los datos actuales
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  function bindAutoSync() {
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        updateCountdown();
+        renderCalendarGrid();
+        syncLatestContent(false);
+        if (swRegistration) swRegistration.update().catch(() => {});
+      }
+    });
+
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) {
+        updateCountdown();
+        renderCalendarGrid();
+        syncLatestContent(false);
+      }
+    });
+
+    window.addEventListener("online", () => {
+      syncLatestContent(true);
+      if (swRegistration) swRegistration.update().catch(() => {});
+    });
+  }
+
   function registerServiceWorker() {
     if ("serviceWorker" in navigator) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let reloadedForUpdate = false;
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController || reloadedForUpdate) return;
+        const onSplash = els.splashScreen.classList.contains("is-active");
+        const hasOpenModal = Boolean(document.querySelector(".modal-backdrop:not(.hidden)"));
+        if (onSplash && !hasOpenModal && !state.envelopeAnimating) {
+          reloadedForUpdate = true;
+          window.location.reload();
+        }
+      });
+
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker
+          .register("./sw.js", { updateViaCache: "none" })
+          .then((reg) => {
+            swRegistration = reg;
+            reg.update().catch(() => {});
+          })
+          .catch(() => {});
       });
     }
   }
@@ -1193,5 +1297,7 @@
   setInterval(updateCountdown, 30000);
   renderCalendarGrid();
   bindEvents();
+  bindAutoSync();
   registerServiceWorker();
+  setTimeout(() => syncLatestContent(true), 600);
 })();
